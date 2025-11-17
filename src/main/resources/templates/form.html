@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/layout :: head">
+    <meta charset="UTF-8">
+</head>
+<body>
+<header th:replace="layout/layout :: header"></header>
+<div class="container">
+<div class="row">
+    <div class="col-lg-6 col-md-6 col-sm-6 container justify-content-center card">
+
+                <h1 class="text-center" th:text="${titulo}"></h1>
+<div class="card-body">
+    <form th:action="@{/api/empleados/form}" th:object="${empleado}" method="post">
+    <input type="hidden" th:field="*{id}" th:value="${empleado.id}"/>
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" class="form-control" id="nombre"
+                   placeholder="Ingrese nombre" th:field="*{nombre}"
+                   th:classappend="${#fields.hasErrors('nombre')} ? ' alert-danger' : ''" />
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></small>
+        </div>
+        <div class="form-group">
+            <label for="apellido">Apellido:</label>
+            <input type="text" class="form-control" id="apellido"
+                   placeholder="Ingrese apellido" th:field="*{apellido}"
+                   th:classappend="${#fields.hasErrors('apellido')} ? ' alert-danger' : ''" />
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></small>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control" id="email"
+                   placeholder="Email" th:field="*{email}"
+                   th:classappend="${#fields.hasErrors('email')} ? ' alert-danger' : ''" />
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+        </div>
+        <div class="form-group">
+            <label for="sexo">Sexo:</label>
+            <select class="form-control" id="sexo" th:field="*{sexo}"
+                    th:classappend="${#fields.hasErrors('sexo')} ? ' alert-danger' : ''" >
+                <option value="" disabled>-- Seleccione un Sexo --</option>
+                <option value="MASCULINO" th:selected="${empleado.sexo == 'MASCULINO'}">Masculino</option>
+                <option value="FEMENINO" th:selected="${empleado.sexo == 'FEMENINO'}">Femenino</option>
+            </select>
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('sexo')}" th:errors="*{sexo}"></small>
+        </div>
+        <div class="form-group">
+            <label for="salario">Salario:</label>
+            <input type="number" class="form-control" id="salario"
+                   placeholder="Salario" th:field="*{salario}"
+                   th:classappend="${#fields.hasErrors('salario')} ? ' alert-danger' : ''" />
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('salario')}" th:errors="*{salario}"></small>
+        </div>
+        <div class="form-group">
+            <label for="telefono">Telefono:</label>
+            <input type="number" class="form-control" id="telefono"
+                   placeholder="telefono" th:field="*{telefono}"
+                   th:classappend="${#fields.hasErrors('telefono')} ? ' alert-danger' : ''" />
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></small>
+        </div>
+        <div class="form-group">
+            <label for="fecha">Fecha:</label>
+            <input type="date" class="form-control" id="fecha"
+                   placeholder="fecha" th:field="*{fecha}"
+                   th:classappend="${#fields.hasErrors('fecha')} ? ' alert-danger' : ''" />
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></small>
+        </div>
+        <div class="box-footer">
+            <input type="submit" value="Guardar" class="btn btn-primary">
+        </div>
+    </form>
+</div>
+
+</div>
+</div>
+<footer th:replace="layout/layout :: footer">
+
+</footer>
+</body>
+</html>

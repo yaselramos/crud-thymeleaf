@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/layout :: head">
+    <meta charset="UTF-8">
+</head>
+<body>
+<header th:replace="layout/layout :: header"></header>
+<div class="py-4 ml-5 mr-5">
+<div class="card bg-light">
+<div class="card-header" th:text="${titulo}"></div>
+    <div class="card-body">
+        <h4 class="card-title">
+            <a th:href="@{/api/empleados/form}" class="btn btn-primary">Agregar Empleado</a>
+            <a th:href="@{/api/empleados/exportarpdf}" class="btn btn-secondary">Exportar PDF</a>
+            <a th:href="@{/api/empleados/exportarxls}" class="btn btn-success">Exportar Excel</a>
+        </h4>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Sexo</th>
+            <th>Salario</th>
+            <th>Teléfono</th>
+            <th>Fecha</th>
+            <th>Detalle</th>
+            <th>Editar</th>
+            <th>Eliminar</th>
+        </tr>
+
+        </thead>
+        <tbody>
+        <tr th:each="empleado : ${empleados}">
+            <td th:text="${empleado.id}"></td>
+            <td th:text="${empleado.nombre}"></td>
+            <td th:text="${empleado.apellido}"></td>
+            <td th:text="${empleado.email}"></td>
+            <td th:text="${empleado.sexo}"></td>
+            <td th:text="${empleado.salario}"></td>
+            <td th:text="${empleado.telefono}"></td>
+            <td th:text="${empleado.fecha}"></td>
+            <td><a th:href="@{/api/empleados/ver/}+${empleado.id}" class="btn btn-info btn-sm">Detalles Empleado</a></td>
+            <td><a th:href="@{/api/empleados/form/}+${empleado.id}" class="btn btn-secondary btn-sm">Editar Empleado</a></td>
+            <td><a th:href="@{/api/empleados/eliminar/}+${empleado.id}" class="btn btn-danger btn-sm"
+            onclick="return confirm('¿Estas seguro que desea eliminar?')">Eliminar Empleado</a></td>
+        </tr>
+        </tbody>
+    </table>
+        <nav th:if="${totalPages > 1}">
+            <ul class="pagination justify-content-center">
+
+                <!-- Botón Anterior -->
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/api/empleados/page(page=${currentPage - 1}, size=5)}">
+                        Anterior
+                    </a>
+                </li>
+
+                <!-- Números de página -->
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                    th:classappend="${i == currentPage} ? 'active'">
+                    <a class="page-link"
+                       th:href="@{/api/empleados/page(page=${i}, size=5)}"
+                       th:text="${i + 1}">
+                    </a>
+                </li>
+
+                <!-- Botón Siguiente -->
+                <li class="page-item"
+                    th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/api/empleados/page(page=${currentPage + 1}, size=5)}">
+                        Siguiente
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+</div>
+</div>
+<footer th:replace="layout/layout :: footer">
+
+</footer>
+</body>
+</html>
